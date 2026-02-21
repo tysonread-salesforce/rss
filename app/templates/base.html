@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Podcast Admin{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% if session.get('admin') %}
+    <nav class="container-fluid">
+        <ul>
+            <li><strong>Podcast Admin</strong></li>
+        </ul>
+        <ul>
+            <li><a href="{{ url_for('admin.dashboard') }}">Episodes</a></li>
+            <li><a href="{{ url_for('admin.podcast_settings') }}">Podcast Settings</a></li>
+            <li><a href="{{ url_for('admin.subscribers') }}">Subscribers</a></li>
+            <li><a href="{{ url_for('admin.analytics') }}">Analytics</a></li>
+            <li><a href="{{ url_for('admin.logout') }}">Logout</a></li>
+        </ul>
+    </nav>
+    {% endif %}
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <article {% if category == 'error' %}class="flash-error"{% endif %}>
+            {{ message }}
+        </article>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

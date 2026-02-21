@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Analytics — Podcast Admin{% endblock %}
+{% block content %}
+<h2>Analytics</h2>
+
+<div class="grid">
+    <article>
+        <h3>{{ overview.active_subscribers }}</h3>
+        <p>Active Subscribers</p>
+    </article>
+    <article>
+        <h3>{{ overview.total_episodes }}</h3>
+        <p>Published Episodes</p>
+    </article>
+    <article>
+        <h3>{{ overview.total_downloads }}</h3>
+        <p>Total Downloads</p>
+    </article>
+</div>
+
+<h3>Downloads by Episode</h3>
+{% if episode_stats %}
+<figure>
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Episode</th>
+            <th>Downloads</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for ep in episode_stats %}
+        <tr>
+            <td>{{ ep.episode_number or '—' }}</td>
+            <td>{{ ep.title }}</td>
+            <td>{{ ep.download_count }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</figure>
+{% else %}
+<p>No published episodes yet.</p>
+{% endif %}
+
+<h3>Downloads by Subscriber</h3>
+{% if subscriber_stats %}
+<figure>
+<table>
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Status</th>
+            <th>Downloads</th>
+            <th>Last Download</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for sub in subscriber_stats %}
+        <tr>
+            <td>{{ sub.username }}</td>
+            <td>
+                {% if sub.is_active %}
+                <span class="badge badge-active">Active</span>
+                {% else %}
+                <span class="badge badge-revoked">Revoked</span>
+                {% endif %}
+            </td>
+            <td>{{ sub.download_count }}</td>
+            <td>{{ sub.last_download.strftime('%Y-%m-%d %H:%M') if sub.last_download else 'Never' }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</figure>
+{% else %}
+<p>No subscribers yet.</p>
+{% endif %}
+
+<h3>Recent Activity (Last 30 Days)</h3>
+{% if recent_downloads %}
+<figure>
+<table>
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Subscriber</th>
+            <th>Episode</th>
+            <th>Client</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for dl in recent_downloads %}
+        <tr>
+            <td>{{ dl.downloaded_at.strftime('%Y-%m-%d %H:%M') if dl.downloaded_at else '' }}</td>
+            <td>{{ dl.username }}</td>
+            <td>{{ dl.episode_title }}</td>
+            <td>{{ dl.user_agent[:50] if dl.user_agent else '—' }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</figure>
+{% else %}
+<p>No downloads in the last 30 days.</p>
+{% endif %}
+{% endblock %}

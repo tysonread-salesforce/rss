@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Podcast Admin{% endblock %}
+{% block content %}
+<hgroup>
+    <h2>Episodes</h2>
+    <p>{{ episodes|length }} episodes &middot; {{ subscriber_count }} active subscribers</p>
+</hgroup>
+
+<a href="{{ url_for('admin.new_episode') }}" role="button">+ New Episode</a>
+
+{% if episodes %}
+<figure>
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Published</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for ep in episodes %}
+        <tr>
+            <td>{{ ep.episode_number or '—' }}</td>
+            <td>{{ ep.title }}</td>
+            <td>
+                {% if ep.is_published %}
+                <span class="badge badge-published">Published</span>
+                {% else %}
+                <span class="badge badge-draft">Draft</span>
+                {% endif %}
+            </td>
+            <td>{{ ep.published_at.strftime('%Y-%m-%d %H:%M') if ep.published_at else '—' }}</td>
+            <td>
+                <div class="actions">
+                    <a href="{{ url_for('admin.edit_episode', episode_id=ep.id) }}" role="button" class="outline secondary">Edit</a>
+                    <form method="post" action="{{ url_for('admin.toggle_publish', episode_id=ep.id) }}">
+                        <button class="outline">{{ 'Unpublish' if ep.is_published else 'Publish' }}</button>
+                    </form>
+                    <form method="post" action="{{ url_for('admin.delete_episode', episode_id=ep.id) }}" onsubmit="return confirm('Delete this episode?')">
+                        <button class="outline secondary">Delete</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</figure>
+{% else %}
+<p>No episodes yet. Create your first one!</p>
+{% endif %}
+{% endblock %}

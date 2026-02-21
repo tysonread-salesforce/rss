@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Login — Podcast Admin{% endblock %}
+{% block content %}
+<article style="max-width: 400px; margin: 4rem auto;">
+    <h2>Podcast Admin</h2>
+    <form method="post">
+        <label for="password">Admin Password</label>
+        <input type="password" id="password" name="password" required autofocus>
+        <button type="submit">Login</button>
+    </form>
+</article>
+{% endblock %}

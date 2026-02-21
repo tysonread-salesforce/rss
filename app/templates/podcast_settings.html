@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Podcast Settings — Podcast Admin{% endblock %}
+{% block content %}
+<h2>Podcast Settings</h2>
+
+<form method="post">
+    <label for="title">Podcast Title *</label>
+    <input type="text" id="title" name="title" value="{{ podcast.title }}" required>
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="3">{{ podcast.description or '' }}</textarea>
+
+    <label for="author">Author</label>
+    <input type="text" id="author" name="author" value="{{ podcast.author or '' }}">
+
+    <label for="artwork_url">Artwork URL</label>
+    <input type="url" id="artwork_url" name="artwork_url" value="{{ podcast.artwork_url or '' }}"
+           placeholder="https://...">
+    <small>Square image, at least 1400x1400px recommended.</small>
+
+    <label for="language">Language</label>
+    <input type="text" id="language" name="language" value="{{ podcast.language or 'en' }}">
+
+    <button type="submit">Save Settings</button>
+</form>
+{% endblock %}

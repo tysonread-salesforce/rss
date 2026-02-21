@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    ports:
+      - "${PORT:-8000}:8000"
+    volumes:
+      - podcast-data:/app/data
+    env_file:
+      - .env
+    restart: unless-stopped
+
+volumes:
+  podcast-data:

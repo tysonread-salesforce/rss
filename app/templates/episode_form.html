@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if episode else 'New' }} Episode — Podcast Admin{% endblock %}
+{% block content %}
+<h2>{{ 'Edit' if episode else 'New' }} Episode</h2>
+
+<form method="post" action="{{ url_for('admin.update_episode', episode_id=episode.id) if episode else url_for('admin.create_episode') }}">
+    <label for="title">Title *</label>
+    <input type="text" id="title" name="title" value="{{ episode.title if episode else '' }}" required>
+
+    <label for="description">Description / Show Notes</label>
+    <textarea id="description" name="description" rows="4">{{ episode.description if episode else '' }}</textarea>
+
+    <label for="gdrive_url">Google Drive URL *</label>
+    <input type="url" id="gdrive_url" name="gdrive_url" value="{{ episode.gdrive_url if episode else '' }}" required
+           placeholder="https://drive.google.com/file/d/...">
+    <small>Share the file, then paste the link here.</small>
+
+    <div class="grid">
+        <div>
+            <label for="episode_number">Episode Number</label>
+            <input type="number" id="episode_number" name="episode_number"
+                   value="{{ episode.episode_number if episode and episode.episode_number else '' }}">
+        </div>
+        <div>
+            <label for="duration">Duration (HH:MM:SS)</label>
+            <input type="text" id="duration" name="duration" placeholder="01:23:45"
+                   value="{{ '%02d:%02d:%02d' % (episode.duration_seconds // 3600, (episode.duration_seconds % 3600) // 60, episode.duration_seconds % 60) if episode and episode.duration_seconds else '' }}">
+        </div>
+    </div>
+
+    <div class="grid">
+        <div>
+            <label for="file_size_bytes">File Size (bytes)</label>
+            <input type="number" id="file_size_bytes" name="file_size_bytes"
+                   value="{{ episode.file_size_bytes if episode and episode.file_size_bytes else '' }}"
+                   placeholder="Optional — for RSS accuracy">
+        </div>
+        <div>
+            <label for="mime_type">MIME Type</label>
+            <input type="text" id="mime_type" name="mime_type"
+                   value="{{ episode.mime_type if episode else 'audio/mpeg' }}">
+        </div>
+    </div>
+
+    <label for="published_at">Publish Date</label>
+    <input type="datetime-local" id="published_at" name="published_at"
+           value="{{ episode.published_at.strftime('%Y-%m-%dT%H:%M') if episode and episode.published_at else '' }}">
+    <small>Leave blank to use current time when published.</small>
+
+    <button type="submit">{{ 'Update' if episode else 'Create' }} Episode</button>
+    <a href="{{ url_for('admin.dashboard') }}" role="button" class="outline secondary">Cancel</a>
+</form>
+{% endblock %}
